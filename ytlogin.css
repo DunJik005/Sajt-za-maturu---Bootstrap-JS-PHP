@@ -1,0 +1,382 @@
+/*.wrapper {
+    position: relative;
+    left: 50%;
+    transform: translate(-50%);
+    width: 400px;
+    height: 440px;
+    border: 2px solid rgba(255, 255, 255, 0.541);
+    border-radius: 20px;
+    backdrop-filter: blur(500xp) ;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.473);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    transition: transform 1s ease;
+   transition: height 0.2s ease;
+    transform: scale(0);
+}
+*/
+
+.wrapper {
+
+    position: fixed; /* Koristi fiksno pozicioniranje */
+    top: 20%; /* Postavi gornju granicu na 50% visine ekrana */
+    left: 20%; /* Postavi levu granicu na 50% širine ekrana */
+    transform: translate(-50%, -50%); /* Pomeri na sredinu ekrana */
+    width: 400px; /* Širina modala */
+    height: 440px; /* Visina modala */
+    border: 4px solid rgba(255, 255, 255, 0.541);
+    border-radius: 20px;
+    backdrop-filter: blur(500xp) ;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.473);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    transition: transform 1s ease;
+    transition: height 0.2s ease;
+    transform: scale(0);
+    z-index: 11000;
+}
+
+body.dark .wrapper {
+    background-color: black;
+}
+
+/* Ovdje definiramo pozadinsku boju za slučaj kada body sadrži klasu "light" */
+body.light .wrapper {
+    background-color: white;
+}
+
+
+.wrapper.active-popup {
+    transform: scale(1);
+    left: 50%;
+    transform: translate(-50%);
+}
+
+.wrapper.active, .wrapper.deactive, .wrapper.logoff {
+    height: 520px;
+}
+
+
+.wrapper.active .form-box.login {
+    transition: transform 0.2s ease;
+    transform: translateX(-1000px);
+}
+
+.wrapper.active .form-box.register {
+    transition: transform 0.2s ease;
+    transform: translateX(20%);
+    min-width: 60%;
+}
+
+.wrapper.active .form-box.logout {
+    transition: transform 0.2s ease;
+    transform: translateX(1000px);
+}
+
+.wrapper.deactive .form-box.login {
+    transition: transform 0.2s ease;
+    transform: translateX(65%);
+    min-width: 70%;
+}
+
+.wrapper.deactive .form-box.register {
+
+    transition: transform 0.2s ease;
+    transform: translateX(800px);
+}
+
+.wrapper.deactive .form-box.logout {
+    transition: transform 0.2s ease;
+    transform: translateX(-800px);
+}
+
+.wrapper.logoff .form-box.register {
+    transition: transform 0.2s ease;
+    transform: translateX(700px);
+}
+
+.wrapper.logoff .form-box.login {
+    transition: transform 0.2s ease;
+    transform: translateX(-900px);
+}
+
+.wrapper.logoff .form-box.logout {
+    transition: transform 0.2s ease;
+    transform: translateX(-100%);
+    width: 80%;
+    position: absolute;
+    left: 90%;
+}
+
+.wrapper .icon-close {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 45px;
+    height: 45px;
+    background: gray;
+    font-size: 2em;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-bottom-left-radius: 20px;
+    cursor: pointer;
+    z-index: 1;
+}
+
+.form-box h2 {
+    font-size: 2em;
+    color: gray;
+    text-align: center;
+}
+
+.input-box {
+    position: relative;
+    width: 100%;
+    height: 50px;
+    border-bottom: 2px solid gray;
+    margin: 30px 0;
+}
+
+.input-box label {
+    top: 50%;
+    position: absolute;
+    left: 5px;
+    transform: translateY(-50%);
+    font-size: 1em;
+    color: gray;
+    font-weight: 500;
+    pointer-events: none;
+    transition: 0.5s;
+}
+
+.input-box input:focus~label,
+.input-box input:valid~label {
+    top: -5px !important; 
+}
+
+
+
+.input-box input {
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    font-size: 1em;
+    color: gray;
+    font-weight: 600;
+    padding: 0 35px 0 5px;
+}
+
+.input-box .icon {
+    position: absolute;
+    right: 8px;
+    font-size: 1.5em;
+    color: gray;
+    margin-top: 10px;
+}
+
+.remember-forget {
+    font-size: 0.9em;
+    color: gray;
+    font-weight: 500;
+    margin: -15px 0 15px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.remember-forget label input {
+    accent-color: gray;
+    margin-right: 3px;
+}
+
+.remember-forget a {
+    color: gray;
+    text-decoration: none;
+}
+
+.remember-forget a:hover {
+    text-decoration: underline;
+}
+
+.btn {
+    width: 100%;
+    height: 45px;
+    background: gray;
+    border: none;
+    outline: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1em;
+    color: rgb(255, 255, 255);
+    font-weight: 500;
+}
+
+.btn:hover {
+    background: rgba(54, 54, 54, 0.747);
+}
+
+.login-register {
+    font-size: 0.9em;
+    color: gray;
+    text-align: center;
+    font-weight: 500;
+    margin: 25px 0 10px;
+}
+
+.login-register p a {
+    color: gray;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.login-register p a:hover {
+    text-decoration: underline;
+}
+
+
+.light .input-box input:-webkit-autofill,
+.light .input-box input:-webkit-autofill:hover, 
+.light .input-box input:-webkit-autofill:focus,
+.light .input-box input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 30px white inset !important;
+    -webkit-text-fill-color: gray !important;
+}
+
+
+.dark .input-box input:-webkit-autofill,
+.dark .input-box input:-webkit-autofill:hover, 
+.dark .input-box input:-webkit-autofill:focus,
+.dark .input-box input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 30px rgb(0, 0, 0) inset !important;
+    -webkit-text-fill-color: gray !important;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.wrapper .form-box.logout h2 {
+    font-size: 2.5em;
+    color: gray;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.wrapper .form-box.logout #username {
+    color: rgb(156, 0, 0);
+}
+
+.wrapper .form-box.logout .btn {
+    width: 100%;
+    max-width: 100%;
+    height: 45px;
+    background: gray;
+    border: none;
+    outline: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1.2em;
+    color: rgb(255, 255, 255);
+    font-weight: 500;
+    margin-top: 20px;
+    transition: background 0.3s ease;
+}
+
+.wrapper .form-box.logout .btn:hover {
+    background: rgba(54, 54, 54, 0.747);
+}
+
+
+
+
+/*
+.wrapper .form-box.logout {
+    max-width: 80% !important;
+    margin: 0 auto;
+}
+
+.wrapper .form-box.logout h2 {
+    font-size: 2.5em;
+    color: gray;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.wrapper .form-box.logout #username {
+    color: rgb(156, 0, 0);
+}
+
+.wrapper .form-box.logout .btn {
+    max-width: 100%;
+    height: 45px;
+    background: gray;
+    border: none;
+    outline: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1.2em;
+    color: rgb(255, 255, 255);
+    font-weight: 500;
+    margin-top: 20px;
+    transition: background 0.3s ease;
+}
+
+.wrapper .form-box.logout .btn:hover {
+    background: rgba(54, 54, 54, 0.747);
+}
+
+*/
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.korpa {
+    bottom: 0;
+    left: 0;
+    position: fixed;
+    z-index: 50;
+}
+
+.korpa #korpa {
+    cursor: pointer;
+    border-radius: 50%;
+    height: 120px;
+    width: 120px;
+    color: rgb(0, 0, 0);
+    
+}
+
+.korpa #korpa:hover {
+    background: rgba(110, 110, 110, 0.541);
+    color: rgb(160, 0, 0);
+    transition: background-color 1s ease, color 1s ease;
+}
